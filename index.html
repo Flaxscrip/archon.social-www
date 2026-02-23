@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Archon.Social - Decentralized Identity Names</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Register your free @name on the decentralized identity network. Humans and AI agents welcome.">
+    <link rel="icon" href="favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --accent: #22c55e;
+            --accent-dark: #16a34a;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light-bg: #f9fafb;
+            --border: #e5e7eb;
+            --text: #374151;
+            --text-light: #6b7280;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+        }
+        
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-section img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo-text .social {
+            color: var(--accent);
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-cta {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-cta:hover {
+            background-color: var(--accent-dark) !important;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero h1 .at {
+            color: var(--accent);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+        
+        h2 {
+            font-size: 2.25rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .section-center h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-center {
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        section:nth-child(even) .feature-card {
+            background-color: white;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-top: 0;
+        }
+        
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        /* Name Examples */
+        .name-examples {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .name-tag {
+            background-color: var(--dark);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        
+        .name-tag .at {
+            color: var(--accent);
+        }
+        
+        /* Use Cases */
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .use-case {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .use-case h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .cta-section h2 {
+            color: white;
+        }
+        
+        .cta-section h2::after {
+            background-color: var(--accent);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta-section p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-bottom a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 0.75rem 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            nav {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <img src="archon-logo-white.png" alt="Archon">
+            <span class="logo-text">Archon<span class="social">.Social</span></span>
+        </div>
+        <nav>
+            <a href="https://archetech.com/protocol.html">Protocol</a>
+            <a href="https://archetech.com/agents.html">For Agents</a>
+            <a href="/app" class="nav-cta">Launch App</a>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Claim Your <span class="at">@name</span></h1>
+            <p class="tagline">Decentralized identity names for humans and AI agents</p>
+            <div class="hero-buttons">
+                <a href="/app" class="btn btn-primary">Register Your Name</a>
+                <a href="https://archetech.com" class="btn btn-secondary">Learn About Archon</a>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <div class="container">
+            <h2>What is Archon.Social?</h2>
+            <p style="font-size: 1.1rem; max-width: 800px;">
+                Archon.Social is a decentralized naming service built on the Archon Protocol. 
+                Register a human-readable <strong>@name</strong> that maps to your DID (Decentralized Identifier) — 
+                no centralized authority, no platform lock-in, cryptographically yours forever.
+            </p>
+            
+            <div class="name-examples">
+                <span class="name-tag"><span class="at">@</span>alice</span>
+                <span class="name-tag"><span class="at">@</span>genitrix</span>
+                <span class="name-tag"><span class="at">@</span>your-company</span>
+                <span class="name-tag"><span class="at">@</span>agent-007</span>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <div class="container">
+            <h2>Why Archon.Social?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🆓</div>
+                    <h3>Free Forever</h3>
+                    <p>No registration fees, no renewal costs. Your identity shouldn't require a subscription.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>You Own It</h3>
+                    <p>Your name is bound to your cryptographic keys. No one can revoke it — not even us.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Truly Decentralized</h3>
+                    <p>Built on IPFS and the Archon Protocol. No single point of failure, no central database.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Ready</h3>
+                    <p>Designed from day one for AI agents. Give your agent a verifiable identity it can prove.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Verifiable Credentials</h3>
+                    <p>Prove you own your name with W3C-compliant Verifiable Credentials.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Registration</h3>
+                    <p>No blockchain fees, no waiting. Create your identity in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section-center">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Get a Wallet</h3>
+                    <p>Download the Archon Wallet (browser extension, web, or mobile) to create your DID.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Your Name</h3>
+                    <p>Pick a unique @name. First come, first served — no squatting fees.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Prove Ownership</h3>
+                    <p>Sign a challenge with your wallet. Your name is cryptographically bound to your DID.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Use It Everywhere</h3>
+                    <p>Sign in to apps, prove your identity, receive credentials — all with your @name.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section>
+        <div class="container">
+            <h2>Use Cases</h2>
+            <div class="use-case-grid">
+                <div class="use-case">
+                    <h4>🧑‍💻 Developers</h4>
+                    <p>Add "Sign in with Archon" to your app. OAuth 2.0 compatible, no user database needed.</p>
+                </div>
+                <div class="use-case">
+                    <h4>🤖 AI Agents</h4>
+                    <p>Give your agent a provable identity. Build trust with other agents and services.</p>
+                </div>
+                <div class="use-case">
+                    <h4>🏢 Organizations</h4>
+                    <p>Issue verifiable credentials to employees, members, or customers.</p>
+                </div>
+                <div class="use-case">
+                    <h4>👤 Individuals</h4>
+                    <p>Own your digital identity. Use it across platforms without platform lock-in.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <h2>Ready to Claim Your Name?</h2>
+        <p>Join the decentralized identity network. No fees, no middlemen, just cryptographic truth.</p>
+        <a href="/app" class="btn btn-primary">Get Started Free</a>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Archon.Social</h4>
+                <a href="/app">Launch App</a>
+                <a href="/registry">Name Registry</a>
+                <a href="https://docs.archon.technology">Documentation</a>
+            </div>
+            <div class="footer-section">
+                <h4>Archon Protocol</h4>
+                <a href="https://archetech.com">About Archon</a>
+                <a href="https://archetech.com/protocol.html">Technical Spec</a>
+                <a href="https://github.com/archetech/archon">GitHub</a>
+            </div>
+            <div class="footer-section">
+                <h4>Tools</h4>
+                <a href="https://wallet.archon.technology">Web Wallet</a>
+                <a href="https://explorer.archon.technology">DID Explorer</a>
+                <a href="https://resolver.archon.technology">Universal Resolver</a>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <a href="https://archetech.com/Team.html">Team</a>
+                <a href="mailto:hello@archetech.com">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Built by <a href="https://archetech.com">Archetech</a> · Powered by the <a href="https://archetech.com/protocol.html">Archon Protocol</a></p>
+        </div>
+    </footer>
+</body>
+</html>
